@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>IP 확인</title>
+<style>
+body {
+  background: #111;
+  color: white;
+  text-align: center;
+  font-family: Arial;
+  padding-top: 150px;
+}
+h1 { color: #00ff99; }
+</style>
+</head>
+<body>
+<h1>IP 주소 확인</h1>
+<p>현재 접속한 기기의 공인 IP</p>
+<h2 id="ip">확인 중...</h2>
+
+<script>
+fetch("https://api.ipify.org?format=json")
+.then(r => r.json())
+.then(d => {
+  document.getElementById("ip").innerText = d.ip;
+});
+</script>
+</body>
+</html>
